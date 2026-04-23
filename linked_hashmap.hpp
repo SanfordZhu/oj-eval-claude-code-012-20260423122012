@@ -172,7 +172,7 @@ public:
 		 * TODO iter++
 		 */
 		iterator operator++(int) {
-			if (node == nullptr || node == map->tail) {
+			if (node == nullptr) {
 				throw invalid_iterator();
 			}
 			iterator tmp = *this;
@@ -183,7 +183,7 @@ public:
 		 * TODO ++iter
 		 */
 		iterator & operator++() {
-			if (node == nullptr || node == map->tail) {
+			if (node == nullptr) {
 				throw invalid_iterator();
 			}
 			node = node->next;
@@ -193,11 +193,10 @@ public:
 		 * TODO iter--
 		 */
 		iterator operator--(int) {
-			if (node == nullptr || node == map->head) {
-				throw invalid_iterator();
-			}
 			if (node == nullptr) {
 				node = map->tail;
+			} else if (node == map->head) {
+				throw invalid_iterator();
 			} else {
 				node = node->prev;
 			}
@@ -208,11 +207,10 @@ public:
 		 * TODO --iter
 		 */
 		iterator & operator--() {
-			if (node == nullptr || node == map->head) {
-				throw invalid_iterator();
-			}
 			if (node == nullptr) {
 				node = map->tail;
+			} else if (node == map->head) {
+				throw invalid_iterator();
 			} else {
 				node = node->prev;
 			}
@@ -222,7 +220,7 @@ public:
 		 * a operator to check whether two iterators are same (pointing to the same memory).
 		 */
 		value_type & operator*() const {
-			if (node == nullptr || node == map->tail) {
+			if (node == nullptr) {
 				throw invalid_iterator();
 			}
 			return *(node->data);
@@ -230,14 +228,18 @@ public:
 		bool operator==(const iterator &rhs) const {
 			return map == rhs.map && node == rhs.node;
 		}
-		bool operator==(const const_iterator &rhs) const;
+		bool operator==(const const_iterator &rhs) const {
+			return map == rhs.map && node == rhs.node;
+		}
 		/**
 		 * some other operator for iterator.
 		 */
 		bool operator!=(const iterator &rhs) const {
 			return !(*this == rhs);
 		}
-		bool operator!=(const const_iterator &rhs) const;
+		bool operator!=(const const_iterator &rhs) const {
+			return !(*this == rhs);
+		}
 
 		/**
 		 * for the support of it->first.
@@ -268,7 +270,7 @@ public:
 		const_iterator(const iterator &other) : map(other.map), node(other.node) {}
 
 		const_iterator operator++(int) {
-			if (node == nullptr || node == map->tail) {
+			if (node == nullptr) {
 				throw invalid_iterator();
 			}
 			const_iterator tmp = *this;
@@ -277,7 +279,7 @@ public:
 		}
 
 		const_iterator & operator++() {
-			if (node == nullptr || node == map->tail) {
+			if (node == nullptr) {
 				throw invalid_iterator();
 			}
 			node = node->next;
@@ -285,11 +287,10 @@ public:
 		}
 
 		const_iterator operator--(int) {
-			if (node == nullptr || node == map->head) {
-				throw invalid_iterator();
-			}
 			if (node == nullptr) {
 				node = map->tail;
+			} else if (node == map->head) {
+				throw invalid_iterator();
 			} else {
 				node = node->prev;
 			}
@@ -298,11 +299,10 @@ public:
 		}
 
 		const_iterator & operator--() {
-			if (node == nullptr || node == map->head) {
-				throw invalid_iterator();
-			}
 			if (node == nullptr) {
 				node = map->tail;
+			} else if (node == map->head) {
+				throw invalid_iterator();
 			} else {
 				node = node->prev;
 			}
@@ -310,7 +310,7 @@ public:
 		}
 
 		const value_type & operator*() const {
-			if (node == nullptr || node == map->tail) {
+			if (node == nullptr) {
 				throw invalid_iterator();
 			}
 			return *(node->data);
@@ -438,11 +438,11 @@ public:
 	 * in fact, it returns past-the-end.
 	 */
 	iterator end() {
-		return iterator(this, tail);
+		return iterator(this, nullptr);
 	}
 
 	const_iterator cend() const {
-		return const_iterator(this, tail);
+		return const_iterator(this, nullptr);
 	}
 
 	/**
