@@ -78,16 +78,13 @@ private:
 
     void rehash(size_t new_bucket_count) {
         Node **old_buckets = buckets;
-        size_t old_bucket_count = bucket_count;
 
         initialize_buckets(new_bucket_count);
-        element_count = 0;
 
         for (Node *node = head; node != nullptr; node = node->next) {
             size_t hash_val = hasher(node->data->first) % bucket_count;
             node->hash_next = buckets[hash_val];
             buckets[hash_val] = node;
-            element_count++;
         }
 
         delete[] old_buckets;
@@ -514,7 +511,7 @@ public:
 	 * throw if pos pointed to a bad element (pos == this->end() || pos points an element out of this)
 	 */
 	void erase(iterator pos) {
-		if (pos.node == nullptr || pos.node == tail || pos.map != this) {
+		if (pos.node == nullptr || pos.map != this) {
 			throw invalid_iterator();
 		}
 
