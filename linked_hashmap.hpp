@@ -191,6 +191,9 @@ public:
 		 */
 		iterator operator--(int) {
 			if (node == nullptr) {
+				if (map->tail == nullptr) {
+					throw invalid_iterator();
+				}
 				node = map->tail;
 			} else if (node == map->head) {
 				throw invalid_iterator();
@@ -205,6 +208,9 @@ public:
 		 */
 		iterator & operator--() {
 			if (node == nullptr) {
+				if (map->tail == nullptr) {
+					throw invalid_iterator();
+				}
 				node = map->tail;
 			} else if (node == map->head) {
 				throw invalid_iterator();
@@ -285,6 +291,9 @@ public:
 
 		const_iterator operator--(int) {
 			if (node == nullptr) {
+				if (map->tail == nullptr) {
+					throw invalid_iterator();
+				}
 				node = map->tail;
 			} else if (node == map->head) {
 				throw invalid_iterator();
@@ -297,6 +306,9 @@ public:
 
 		const_iterator & operator--() {
 			if (node == nullptr) {
+				if (map->tail == nullptr) {
+					throw invalid_iterator();
+				}
 				node = map->tail;
 			} else if (node == map->head) {
 				throw invalid_iterator();
